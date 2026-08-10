@@ -925,7 +925,7 @@ The suggested demonstration flow is:
 9. Show updated results
 ```
 
-**Demo Video:** `<ADD VIDEO LINK HERE>`
+**Demo Video:** `https://drive.google.com/file/d/139vaunR7RKpMXiSrrp9ltypIEQBzqK5w/view?usp=sharing`
 
 ---
 
