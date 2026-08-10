@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anonymous Voting</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-a" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-b" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="container app-shell">
+    <section class="card hero-card">
+    <div class="hero-copy">
+        <p class="eyebrow">Semaphore · Private Governance</p>
+
+        <h1>
+        Prove you're eligible.
+        <span>Don't reveal who you are.</span>
+        </h1>
+
+        <p class="hero-text">
+        A privacy-preserving governance system where membership is verified
+        before participation, while Semaphore lets members prove eligibility
+        without revealing which member cast a vote.
+        </p>
+
+        <div class="hero-badges" aria-label="Platform highlights">
+        <span class="pill">Zero-Knowledge Membership</span>
+        <span class="pill">One Person · One Vote</span>
+        <span class="pill">Semaphore V4</span>
+        <span class="pill">Sepolia</span>
+        </div>
+    </div>
+
+    <div class="hero-stats">
+        <div class="stat-card">
+        <span>Eligibility</span>
+        <strong>Verified before voting</strong>
+        </div>
+
+        <div class="stat-card">
+        <span>Identity</span>
+        <strong>Hidden inside the group</strong>
+        </div>
+
+        <div class="stat-card">
+        <span>Proof</span>
+        <strong>Zero-knowledge</strong>
+        </div>
+
+        <div class="stat-card">
+        <span>Uniqueness</span>
+        <strong>Nullifier protected</strong>
+        </div>
+    </div>
+    </section>
+
+    <section class="card privacy-card">
+    <div class="section-head">
+        <div>
+        <p class="section-label">Why Semaphore?</p>
+        <h2>Private governance, not just private voting</h2>
+        </div>
+        <span class="section-chip">Zero Knowledge</span>
+    </div>
+
+    <p class="section-copy">
+        The administrator decides who is eligible when membership is granted.
+        After that, Semaphore lets an approved member prove eligibility without
+        revealing which member is voting.
+    </p>
+
+    <div class="privacy-flow">
+        <div class="privacy-step">
+        <span class="privacy-number">01</span>
+        <strong>Eligibility</strong>
+        <small>
+            An eligible participant submits their Semaphore identity commitment for membership approval.
+        </small>
+        </div>
+
+        <div class="privacy-arrow">→</div>
+
+        <div class="privacy-step">
+        <span class="privacy-number">02</span>
+        <strong>Membership</strong>
+        <small>
+            The commitment is added to the authorized Semaphore group.
+        </small>
+        </div>
+
+        <div class="privacy-arrow">→</div>
+
+        <div class="privacy-step">
+        <span class="privacy-number">03</span>
+        <strong>ZK Proof</strong>
+        <small>
+            The participant proves group membership without revealing their identity.
+        </small>
+        </div>
+
+        <div class="privacy-arrow">→</div>
+
+        <div class="privacy-step">
+        <span class="privacy-number">04</span>
+        <strong>Anonymous Vote</strong>
+        <small>
+            The contract verifies the proof and enforces one vote per poll.
+        </small>
+        </div>
+    </div>
+
+    <div class="privacy-principles">
+        <div>
+        <strong>✓ Eligibility is enforced</strong>
+        <span>Only Semaphore group members can produce valid voting proofs.</span>
+        </div>
+
+        <div>
+        <strong>✓ Voter identity is not stored</strong>
+        <span>The voting contract does not record the voter's wallet address.</span>
+        </div>
+
+        <div>
+        <strong>✓ Double voting is prevented</strong>
+        <span>Semaphore nullifiers prevent the same identity from voting twice in one poll.</span>
+        </div>
+
+        <div>
+        <strong>✓ Results remain public</strong>
+        <span>Anyone can verify the final tally on-chain.</span>
+        </div>
+    </div>
+    </section>
+
+    <section class="card wallet-card">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Connection</p>
+          <h2>Wallet</h2>
+        </div>
+        <span class="section-chip">MetaMask</span>
+      </div>
+
+      <button id="connectWalletBtn" class="primary-btn">Connect Wallet</button>
+
+      <div class="mini-grid">
+        <div class="info-card">
+          <span>Wallet</span>
+          <strong id="walletAddress">Not connected</strong>
+        </div>
+        <div class="info-card">
+          <span>Network</span>
+          <strong id="networkName">-</strong>
+        </div>
+        <div class="info-card wide">
+          <span>Owner</span>
+          <strong id="ownerAddress">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card status-card" id="activityCard">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Live activity</p>
+          <h2>Transaction Status</h2>
+        </div>
+        <span class="section-chip">Real-time</span>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite" data-state="neutral">
+        Ready.
+      </div>
+    </section>
+
+    <section class="card identity-card" id="identityCard">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Identity layer</p>
+          <h2>Semaphore Identity</h2>
+        </div>
+        <span class="section-chip">Local-only</span>
+      </div>
+
+      <p class="section-copy">
+        Your identity is stored locally in the browser for this wallet, so the voting flow stays private and self-contained.
+      </p>
+
+      <div class="action-row action-row-tight">
+        <button id="createIdentityBtn" class="primary-btn">Create / Load Identity</button>
+        <button id="joinGroupBtn" class="secondary-btn" disabled>Request to Join</button>
+      </div>
+
+      <div class="mini-grid">
+        <div class="info-card">
+          <span>Group ID</span>
+          <strong id="groupId">-</strong>
+        </div>
+        <div class="info-card">
+          <span>Membership</span>
+          <strong id="membershipStatus">Not joined</strong>
+        </div>
+        <div class="info-card wide">
+          <span>Identity commitment</span>
+          <strong id="identityCommitment">Identity loaded locally.</strong>
+        </div>
+      </div>
+
+      <div class="admin-block" id="adminMembershipSection" hidden>
+        <div class="section-head compact">
+          <div>
+            <p class="section-label">Admin tools</p>
+            <h3>Membership management</h3>
+          </div>
+          <span class="section-chip">Owner only</span>
+        </div>
+
+        <p class="section-copy">
+          Approve join requests, reject them, or add commitments directly when you are the contract owner.
+        </p>
+
+        <label class="field-label" for="memberCommitmentInput">
+        <strong>Member commitment</strong>
+        </label>
+
+        <div class="action-row action-row-tight">
+        <input
+            id="memberCommitmentInput"
+            type="text"
+            placeholder="Enter one identity commitment"
+        />
+        <button id="addMemberBtn" class="secondary-btn">
+            Add Member
+        </button>
+        </div>
+
+        <div class="action-row action-row-tight">
+        <button id="addMembersBtn" class="secondary-btn">
+            Add Multiple Members
+        </button>
+        <button id="refreshRequestsBtn" class="ghost-btn">
+            Refresh Requests
+        </button>
+        </div>
+
+        <label class="field-label" for="bulkMembersInput"><strong>Commitments list</strong></label>
+        <input id="bulkMembersInput" type="text" placeholder="Commitments separated by commas" />
+
+        <h4 class="subhead">Pending Join Requests</h4>
+        <div id="pendingRequestsContainer" class="stack-box">No pending requests.</div>
+
+        <div class="action-row action-row-tight">
+          <button id="approveRequestBtn" class="success-btn" disabled>Approve Request</button>
+          <button id="rejectRequestBtn" class="danger-btn" disabled>Reject Request</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card admin-card" id="adminPollSection" hidden>
+      <div class="section-head">
+        <div>
+          <p class="section-label">Admin tools</p>
+          <h2>Poll administration</h2>
+        </div>
+        <span class="section-chip">Owner only</span>
+      </div>
+
+      <p class="section-copy">
+        Create polls with arbitrary options and time windows, then close them from this same panel.
+      </p>
+
+      <button id="createPollBtn" class="primary-btn">Create Poll</button>
+
+      <label class="field-label" for="pollQuestionInput"><strong>Question</strong></label>
+      <input id="pollQuestionInput" type="text" placeholder="Enter poll question" />
+
+      <label class="field-label" for="pollOptionsInput"><strong>Options</strong></label>
+      <input id="pollOptionsInput" type="text" placeholder="Option 1, Option 2" />
+
+      <div class="form-grid">
+        <div>
+          <label class="field-label" for="pollStartTimeInput"><strong>Start time</strong></label>
+          <input id="pollStartTimeInput" type="text" placeholder="Unix timestamp or date/time" />
+        </div>
+        <div>
+          <label class="field-label" for="pollEndTimeInput"><strong>End time</strong></label>
+          <input id="pollEndTimeInput" type="text" placeholder="Unix timestamp or date/time" />
+        </div>
+      </div>
+
+      <div class="action-row action-row-tight">
+        <button id="closePollBtn" class="secondary-btn" disabled>Close Poll</button>
+        <button id="refreshPollsBtn" class="ghost-btn">Refresh Polls</button>
+      </div>
+    </section>
+
+    <section class="card list-card">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Poll browser</p>
+          <h2>Polls</h2>
+        </div>
+        <span class="section-chip">Selectable</span>
+      </div>
+      <div id="pollListContainer" class="stack-box">No polls created yet.</div>
+    </section>
+
+    <section class="card vote-card">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Voting booth</p>
+          <h2>Anonymous Vote</h2>
+        </div>
+        <span class="section-chip">Private</span>
+      </div>
+
+      <label class="field-label" for="pollIdInput"><strong>Poll ID</strong></label>
+      <input id="pollIdInput" type="number" min="1" value="1" class="poll-input" />
+
+      <div class="mini-grid compact-grid">
+        <div class="info-card">
+          <span>Selected poll</span>
+          <strong id="selectedPollId">-</strong>
+        </div>
+        <div class="info-card">
+          <span>Question</span>
+          <strong id="selectedPollQuestion">-</strong>
+        </div>
+        <div class="info-card wide">
+          <span>Poll status</span>
+          <strong id="selectedPollMeta">-</strong>
+        </div>
+        <div class="info-card">
+          <span>Total votes</span>
+          <strong id="pollVotesTotal">-</strong>
+        </div>
+      </div>
+
+      <div class="vote-panel">
+        <p class="field-label"><strong>Choose vote</strong></p>
+        <div id="pollOptionsContainer" class="stack-box">No options available.</div>
+      </div>
+
+      <div class="mini-grid">
+        <div class="info-card">
+          <span>Selected</span>
+          <strong id="selectedChoice">-</strong>
+        </div>
+      </div>
+
+    <div class="privacy-status-panel">
+    <div class="privacy-status-header">
+        <div>
+        <p class="section-label">Privacy status</p>
+        <h3 id="privacyStatusTitle">Identity not initialized</h3>
+        </div>
+
+        <span id="privacyStatusBadge" class="privacy-badge">
+        Waiting
+        </span>
+    </div>
+
+    <div class="privacy-checks">
+        <div class="privacy-check">
+        <span id="identityCheckIcon">○</span>
+        <div>
+            <strong>Semaphore identity</strong>
+            <small id="identityCheckText">Not loaded</small>
+        </div>
+        </div>
+
+        <div class="privacy-check">
+        <span id="membershipCheckIcon">○</span>
+        <div>
+            <strong>Eligible member</strong>
+            <small id="membershipCheckText">Membership not verified</small>
+        </div>
+        </div>
+
+        <div class="privacy-check">
+        <span id="proofCheckIcon">○</span>
+          <div>
+            <strong>Zero-knowledge proof</strong>
+            <small id="proofCheckText">No proof generated</small>
+          </div>
+        </div>
+
+        <div class="privacy-check">
+        <span id="nullifierCheckIcon">○</span>
+          <div>
+            <strong>One-person-one-vote</strong>
+            <small id="nullifierCheckText">Protected by Semaphore nullifier</small>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="action-row">
+        <button id="castVoteBtn" class="primary-btn" disabled>Generate Proof & Cast Vote</button>
+        <button id="refreshResultsBtn" class="secondary-btn" disabled>Refresh Results</button>
+      </div>
+
+      <div class="legacy-ui" hidden>
+        <button id="yesBtn" type="button">Yes</button>
+        <button id="noBtn" type="button">No</button>
+        <span id="yesCount">-</span>
+        <span id="noCount">-</span>
+      </div>
+    </section>
+
+    <section class="card results-card">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Tally</p>
+          <h2>Results</h2>
+        </div>
+        <span class="section-chip">Live counts</span>
+      </div>
+      <div id="pollResultsContainer" class="stack-box">No results yet.</div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Built for private governance and hackathon demos.</span>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

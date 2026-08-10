@@ -1,0 +1,26 @@
+{
+  "name": "anonymous-voting-frontend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@semaphore-protocol/core": "^4.14.3",
+    "@semaphore-protocol/data": "^4.14.3",
+    "@semaphore-protocol/group": "^4.14.3",
+    "@semaphore-protocol/identity": "^4.14.3",
+    "@semaphore-protocol/proof": "^4.14.3",
+    "ethers": "^6.17.0"
+  },
+  "devDependencies": {
+    "vite": "^8.2.1"
+  }
+}
